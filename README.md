@@ -5,6 +5,8 @@
 > named here only to say which disc the program works with. **No game code, sound or other game data is included. You must supply
 > your own legally obtained copy of the game.**
 
+**[Download Level Die for Windows](https://github.com/JosephJoestar518/level-die/releases/latest)** (you need the disc image of your own copy)
+
 ![A brawl in a burning street](docs/media/fight.jpg)
 
 Level Die turns the code on your own PlayStation 2 disc (the USA version, serial **SLUS-21503**) into a native Windows game, with a
@@ -79,7 +81,7 @@ texture pack, which is not included.</sub>
 You need 64-bit Windows 10 or 11, a processor with AVX2 (most since 2013), 6 GB of free space during the setup, and the disc image
 (`.iso`) of your own copy. Nothing else has to be installed.
 
-1. Download the zip from **Releases** and unpack it to a folder with a short path, such as `C:\Games\LevelDie`.
+1. Download the zip from [**Releases**](https://github.com/JosephJoestar518/level-die/releases/latest) and unpack it to a folder with a short path, such as `C:\Games\LevelDie`.
 2. Open **Level Die Launcher**, press **Play** and choose your disc image.
 3. The first time, it builds the game from your disc on your own PC. **This takes a while** (10 minutes on a 6-core laptop, longer on slower PCs) and happens once. You can stop and carry on
    later.
