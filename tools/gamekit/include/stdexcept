@@ -1,0 +1,13 @@
+// Generated code throws std::runtime_error at an instruction the recompiler does not know; the program throws it instead.
+#pragma once
+#include "game_abi.h"
+extern const LdHost *g_host;
+namespace std
+{
+    struct runtime_error { const char *what; explicit runtime_error(const char *text) : what(text) {} };
+}
+struct LdThrow
+{
+    [[noreturn]] void operator=(const std::runtime_error &e) const { g_host->fail(e.what); __builtin_unreachable(); }
+};
+#define throw LdThrow{} =

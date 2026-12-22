@@ -1,0 +1,8 @@
+#pragma once
+#include <stdint.h>
+namespace std
+{
+    constexpr int countl_zero(uint32_t v) { return v ? __builtin_clz(v) : 32; }
+    constexpr int countr_zero(uint32_t v) { return v ? __builtin_ctz(v) : 32; }
+    template <class To, class From> constexpr To bit_cast(const From &v) { return __builtin_bit_cast(To, v); }
+}

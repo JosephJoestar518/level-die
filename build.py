@@ -825,6 +825,7 @@ COMMANDS = {
     "configure": lambda a: configure(a),
     "build": lambda a: build(a[0] if a else "godhand"),
     "all": build_all,
+    "snr2": lambda a: snr2_modules(a),
     "vu1": vu1,
     "boot": boot,
     "run": play,

@@ -2,39 +2,92 @@
 
 > **Disclaimer.** Level Die is an independent, non-commercial, open-source recompilation project. It is not affiliated with,
 > endorsed by or connected to the game's original developer or publisher, or to Sony. All trademarks belong to their owners and are
-> named here only to say which disc the program works with. **No game code, art, sound or other game data is included. You must supply
+> named here only to say which disc the program works with. **No game code, sound or other game data is included. You must supply
 > your own legally obtained copy of the game.**
 
-A program that turns the code on your own PlayStation 2 disc (the USA version, serial **SLUS-21503**) into a native Windows program,
-with a renderer of its own. It is not an emulator: the game's own logic runs as compiled PC code.
+![A brawl in a burning street](docs/media/fight.jpg)
 
-## What it adds
+Level Die turns the code on your own PlayStation 2 disc (the USA version, serial **SLUS-21503**) into a native Windows game, with a
+renderer of its own. It is not an emulator: the game's own logic runs as compiled PC code.
 
-- **A native renderer**: the picture is drawn on your graphics card from the game's own models, at up to 120 frames a second and
-  at your screen's resolution, with anti-aliasing, sharp textures, shadows, soft shading and bloom, each one a setting.
-- **A launcher and an in-game menu** (F1, or Select + Start) with the same settings. Most of them change while you play.
-- **Widescreen**, 16:9 and 21:9, with the on-screen display kept at the edges.
-- **Boss Rush**: every boss in a row, from the title menu. See [docs/BOSS_RUSH.md](docs/BOSS_RUSH.md).
-- **Two players**, on one PC or online. See [docs/CO_OP.md](docs/CO_OP.md).
+## Features
+
+- **Up to 120 frames a second**, drawn on your graphics card from the game's own models at your screen's resolution. The game keeps
+  its normal speed: when a fight is too much for the card, the picture goes to an even 60 instead of slowing the game down.
+- **A nicer picture**: bloom, richer colors, sharper textures, soft shading, shadows, vignette and anti-aliasing. Each is a setting you
+  can change while you play, or pick a preset, up to the original look.
+- **Widescreen**, 16:9 and 21:9, with the health bars and radar at the edges of the screen.
+- **Boss Rush**: 25 fights in a row from the title menu, full health in each, with their own music. [More](docs/BOSS_RUSH.md)
+- **Two players**, on one PC or online (experimental). [More](docs/CO_OP.md)
+- **A launcher and an in-game menu** (F1, or Select + Start) with the same settings, plus saves, backups and mods.
 - **Keyboard, mouse and controllers**, all rebindable, with button prompts that match what you use.
-- **Mods**: patches, texture packs and Lua scripts.
+- **Mods**: patches, HD texture packs and Lua scripts.
+- **Straight to the title**, quick saves, and crash reports you can attach to an issue.
 
-## Set it up
+| | |
+|---|---|
+| ![An explosion in the street](docs/media/fire.jpg) | ![Five bosses at once in the Boss Rush](docs/media/boss_rush.jpg) |
+| ![A scene at the gate](docs/media/scene.jpg) | ![The in-game settings](docs/media/menu.jpg) |
 
-You need Windows 10 or 11, [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) with "Desktop development with
-C++", Python 3.10 or newer, and the disc image (`.iso`) of your own copy.
+<sub>Taken in Level Die. The game's art belongs to its owners and is shown only to describe the program. Some textures are from an HD
+texture pack, which is not included.</sub>
+
+## Play
+
+You need 64-bit Windows 10 or 11, a processor with AVX2 (most since 2013), 6 GB of free space during the setup, and the disc image
+(`.iso`) of your own copy. Nothing else has to be installed.
+
+1. Download the zip from **Releases** and unpack it to a folder with a short path, such as `C:\Games\LevelDie`.
+2. Open **Level Die Launcher**, press **Play** and choose your disc image.
+3. The first time, it builds the game from your disc on your own PC. **This takes a while** (10 minutes on a 6-core laptop, longer on slower PCs) and happens once. You can stop and carry on
+   later.
+
+Windows may say it does not know the program, because it is not signed.
+
+The download has no game code in it. The setup checks your image (SHA-256, see [DISC_HASHES.md](DISC_HASHES.md)), turns its code into
+C++ and compiles that into `game.dll` with the Clang compiler that comes in the folder. The disc image is only read, and is needed to
+play too. **Do not share your `game.dll`**: it is the game's own code, translated.
+
+## Everything that was done
+
+**The game on a PC**
+- The main program (over 10,000 pieces of code) and 81 rooms, menus and events recompiled from PS2 code to PC code.
+- The PS2's graphics, sound, controller, memory card and disc hardware replaced by PC versions, on top of the projects under Credits.
+- The 3D unit's programs compiled ahead of time instead of interpreted.
+
+**The picture**
+- A renderer written for this game: it draws the models themselves and adds real in-between frames, 120 from the game's 60.
+- 60 updates a second in a game made for fewer, with effects, animations and physics kept at their right speed.
+- All effects in one pass, tested so the ones on by default do not slow the game down; the heavier ones are there but off.
+- Clothes that vanished, flickering effects and drifting music found and fixed.
+
+**The game modes and menus**
+- Boss Rush: the list of fights, the jump between arenas, the music, retrying, and the ending.
+- A second player, with reviving, friendly fire, a final versus fight, and online play.
+- New settings screens in the launcher and the game, saves with backups, profiles, mods, and logs.
+
+**Making it shareable**
+- The program separated from the game's code, so the download has none of it.
+- A setup that builds that code from your own disc, with nothing to install first.
+
+The full history is in [CHANGELOG.md](CHANGELOG.md).
+
+**Not tested much yet:** online play between two real PCs, and graphics cards other than the one it was made on (an RTX 2080 laptop).
+
+## Build it yourself
+
+For developers, with [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) ("Desktop development with C++") and
+Python 3.10 or newer:
 
 ```powershell
 python -I extract_assets.py "D:\path\to\your disc.iso"
 ```
 
-It checks the image (SHA-256, see [DISC_HASHES.md](DISC_HASHES.md)), fetches the few libraries the build needs, turns its code into C++ on your PC and compiles that. Expect
-half an hour or more the first time. Then start **`Level-Die-Launcher.cmd`**, or `build\port\bin\Level Die.exe`.
+It checks the image, fetches the few libraries the build needs, turns the game's code into C++ and compiles everything: half an hour or
+more the first time. Then start **`Level-Die-Launcher.cmd`**, or `build\port\bin\Level Die.exe`. `generated/`, `generated_modules/` and
+the program made from them contain the game's code: they are for your own use, and git ignores them.
 
-The program needs the disc image to play as well: it asks for it the first time and remembers where it is. The file is only read.
-
-**Do not share what you build.** `generated/`, `generated_modules/` and the program made from them contain the game's own code,
-translated. They are for your own use. Git ignores them.
+To make the download itself (no game code): configure with `-DGODHAND_GAME_DLL=ON`, build, then `tools/package.py --setup`.
 
 ## Playing
 

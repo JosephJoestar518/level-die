@@ -7,11 +7,13 @@ that builds the game.
 import hashlib
 import json
 import os
+import queue
 import re
 import shutil
 import zipfile
 import socket
 import subprocess
+import sys
 import threading
 import time
 import tkinter as tk
@@ -36,6 +38,8 @@ BOOT_SHA256 = "1742f95bef65bdb2aa57b7a77df4ac7619a092e9646e1ea325bc32ec8a64f3cd"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 PNACH_HEADER = "gametitle=SLUS-21503"
 MODS = BIN / "mods"
+SETUP = BIN / "setup" / "setup_game.py"  # the public download: makes game.dll from the player's own disc
+GAME_CODE = BIN / "game.dll"
 PROFILES = BIN / "profiles"        # launch profiles other than Standard: settings.json and memcards each
 STANDARD = "Standard"
 PROFILE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 -]{0,30}$")
@@ -1071,6 +1075,7 @@ class Launcher(tk.Tk):
                              "The file stays where it is and is never changed.",
                  font=self.small, bg=BG, fg=DIM, justify="left", wraplength=self.px(600)).pack(anchor="w", pady=(self.px(10), 0))
         self.disc_ok = False
+        self.setup_process = None
         self.check_disc()
         return outer
 
@@ -1078,7 +1083,10 @@ class Launcher(tk.Tk):
         iso = get_setting(read_lines(), "Game", "Iso")
         problem = disc_problem(iso)
         self.disc_ok = problem is None
-        self.disc_status.config(text=problem or "Ready to play: the right disc.", fg=WARM if problem else TEXT)
+        ready = "Ready to play: the right disc."
+        if SETUP.exists() and not GAME_CODE.exists():
+            ready = "The right disc. Press Play once to set the game up from it: it takes a while, and only happens once."
+        self.disc_status.config(text=problem or ready, fg=WARM if problem else TEXT)
         self.disc_path.config(text=iso)
 
     def choose_disc(self):
@@ -1843,7 +1851,52 @@ class Launcher(tk.Tk):
                             f"and your router must forward UDP port {port} to this PC. Windows may ask to let the game "
                             "through the firewall: allow it.")
 
+    # ---- first setup (the public download) ----
+
+    def start_setup(self):
+        if self.setup_process:
+            return
+        python = Path(sys.executable).with_name("python.exe")  # with a (hidden) console, which the tools it starts share
+        try:
+            self.setup_process = subprocess.Popen([str(python), "-I", str(SETUP), get_setting(read_lines(), "Game", "Iso"), str(BIN)], cwd=BIN,
+                                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                                                  errors="replace", creationflags=NO_WINDOW)
+        except OSError as error:
+            messagebox.showerror("Level Die Launcher", f"The setup could not start: {error}")
+            return
+        self.setup_lines, self.setup_last = queue.Queue(), ""
+        threading.Thread(target=lambda out: [self.setup_lines.put(line.strip()) for line in out], args=(self.setup_process.stdout,), daemon=True).start()
+        self.setup_bar = ttk.Progressbar(self.disc_status.master, maximum=100)
+        self.setup_bar.pack(fill="x", pady=(self.px(10), 0))
+        self.show_page("play")
+        self.watch_setup()
+
+    def watch_setup(self):
+        while not self.setup_lines.empty():
+            line = self.setup_lines.get()
+            self.setup_last = line or self.setup_last
+            if line.startswith("STEP "):
+                _, percent, text = line.split(" ", 2)
+                self.setup_bar.config(value=float(percent))
+                self.disc_status.config(text=f"{text} ({percent}%). You can use your PC meanwhile.", fg=TEXT)
+        if self.setup_process.poll() is None or not self.setup_lines.empty():
+            self.after(300, self.watch_setup)
+            return
+        failed, self.setup_process = self.setup_process.returncode != 0, None
+        self.setup_bar.destroy()
+        self.check_disc()
+        if failed:
+            messagebox.showerror("Level Die Launcher", self.setup_last.removeprefix("FAILED ") + "\n\nPress Play to carry on from where it stopped.")
+
     def play(self):
+        if SETUP.exists() and not GAME_CODE.exists():
+            self.check_disc()
+            if not self.disc_ok:
+                self.show_page("play")
+                self.choose_disc()
+            if self.disc_ok:
+                self.start_setup()
+            return
         if game_running():
             messagebox.showinfo("Level Die Launcher", "The game is already running. Close it first, and settings apply from the next start.")
             return
@@ -1876,6 +1929,10 @@ class Launcher(tk.Tk):
         self.destroy()
 
     def close(self):
+        if self.setup_process:
+            if not messagebox.askyesno("Level Die Launcher", "The game is still being set up. Stop for now? It carries on from there next time."):
+                return
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.setup_process.pid)], creationflags=NO_WINDOW, capture_output=True)
         if self.settings.dirty() or self.mods.dirty() or self.controls.dirty():
             answer = messagebox.askyesnocancel("Level Die Launcher", "Save your changes before closing?")
             if answer is None or (answer and not self.save()):

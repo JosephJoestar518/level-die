@@ -1,6 +1,10 @@
 """Puts together a finished game folder: the program, the launcher with its own Python, settings, nothing personal.
 
     python tools/package.py <build bin folder> <new folder> [--hd-pack <folder named SLUS-21503>] [--menu-art <folder>]
+    python tools/package.py <build bin folder> <new folder> --setup <folder with clang++.exe>      the public download
+
+--setup: for a program built with GODHAND_GAME_DLL=ON, which has no game code in it. The folder then also holds the setup
+that makes game.dll on the player's PC from their own disc image, with the compiler it needs.
 
 Never copied: a disc image, anything taken from one (game_data), saves, save states, logs, your settings or your controls.
 The folder is for your own use: the program in it was made from your disc (README: Do not share what you build).
@@ -24,7 +28,7 @@ def copy_python(to):
     """The Python this script runs with: the interpreter, its library and Tk, about 40 MB."""
     base = Path(sys.base_prefix)
     to.mkdir(parents=True)
-    for pattern in ("pythonw.exe", "python3*.dll", "vcruntime*.dll", "LICENSE*"):
+    for pattern in ("pythonw.exe", "python.exe", "python3*.dll", "vcruntime*.dll", "LICENSE*"):
         for file in base.glob(pattern):
             shutil.copy2(file, to)
     shutil.copytree(base / "DLLs", to / "DLLs", ignore=shutil.ignore_patterns("*test*", "*.ico", "*.cat"))
@@ -32,12 +36,31 @@ def copy_python(to):
     shutil.copytree(base / "tcl", to / "tcl", ignore=shutil.ignore_patterns("demos", "*.lib", "tzdata", "msgs"))
 
 
+def copy_setup(bin_folder, clang, to):
+    """The recompiler, Clang and its linker, and the scripts and headers of tools/gamekit."""
+    tools = to / "bin"
+    tools.mkdir(parents=True)
+    build = bin_folder.parent
+    for file in (build / "runtime/ps2xRecomp/ps2_recomp.exe", build / "runtime/ps2xTest/vu1_recomp.exe", clang / "clang++.exe", clang / "lld-link.exe"):
+        shutil.copy2(file, tools)
+    headers = next((clang.parent / "lib" / "clang").glob("*/include"))
+    shutil.copytree(headers, to / "lib" / "clang" / headers.parent.name / "include",
+                    ignore=shutil.ignore_patterns("cuda*", "openmp*", "ppc*", "llvm_*", "hlsl*", "opencl*", "arm*", "riscv*", "altivec*", "sanitizer", "fuzzer", "orc", "xray", "profile"))
+    shutil.copytree(ROOT / "recomp", to / "recomp", ignore=shutil.ignore_patterns("*.profdata"))
+    for name in ("snr2", "gamekit"):
+        shutil.copytree(ROOT / "tools" / name, to / "tools" / name, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(ROOT / "tools" / "vu1_images.py", to / "tools")
+    for file in ("build.py", "extract_assets.py", "tools/gamekit/setup_game.py"):
+        shutil.copy2(ROOT / file, to)
+    subprocess.run([sys.executable, "-I", str(ROOT / "tools/gamekit/make_kit.py"), str(to / "kit")], check=True)
+
+
 def hide_user_name(folder):
     """Debug paths in the programs name the folder they were built in, your Windows user name with it: blanked there."""
     name = Path.home().name
     if len(name) < 2:
         return
-    for file in [*folder.glob("*.exe"), *folder.glob("*.dll")]:
+    for file in [*folder.glob("*.exe"), *folder.glob("*.dll"), *folder.glob("setup/bin/*_recomp.exe")]:
         data = file.read_bytes()
         for encoding in ("utf-8", "utf-16-le"):
             for slash in ("\\", "/"):
@@ -52,6 +75,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--hd-pack", type=Path)
     parser.add_argument("--menu-art", type=Path)
+    parser.add_argument("--setup", type=Path)
     args = parser.parse_args()
     if args.out.exists() and any(args.out.iterdir()):
         sys.exit(f"{args.out} is not empty: choose a new folder")
@@ -72,6 +96,8 @@ def main():
         if art.exists():
             shutil.copy2(art, launcher)
     copy_python(launcher / "python")
+    if args.setup:
+        copy_setup(args.bin.resolve(), args.setup.resolve(), args.out / "setup")
     if args.menu_art:
         shutil.copytree(args.menu_art, args.out / "menu_textures")
     if args.hd_pack:
@@ -95,6 +121,9 @@ def main():
     (args.out / "READ ME.txt").write_text(
         "LEVEL DIE\n\nStart \"Level Die Launcher.exe\" (settings, mods, saves) or \"Level Die.exe\" (straight into the game).\n"
         "The first time, it asks for the disc image (.iso) of your own copy: the USA version, serial SLUS-21503.\n"
+        + ("Before the first game it builds the game from that disc on your PC: press Play in the launcher and leave it to work. It happens once.\n"
+           "Windows may say it does not know the program, because it is not signed. Do not share the game.dll it makes: that is the game's own code.\n"
+           if args.setup else "") +
         "No game files are included. In the game, F1 opens the settings (Select + Start on a controller).\n\n"
         "An independent, non-commercial project, not affiliated with the game's developer or publisher.\n", encoding="utf-8", newline="\r\n")
     compileall.compile_dir(launcher, quiet=2, stripdir=args.out)  # without this PC's folders in the compiled files

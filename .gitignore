@@ -54,6 +54,8 @@ SLES_*
 *.bmp
 *.webp
 *.ico
+# except the screenshots on the project page
+!/docs/media/*.jpg
 # ---- Made on your own machine ----
 /generated/
 /generated_modules/

@@ -1,0 +1,7 @@
+#pragma once
+#include <stddef.h>
+namespace std
+{
+    inline __attribute__((always_inline)) void *memcpy(void *to, const void *from, size_t n) { return __builtin_memcpy(to, from, n); }
+    inline __attribute__((always_inline)) void *memset(void *to, int v, size_t n) { return __builtin_memset(to, v, n); }
+}

@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
 #include "ps2x/state_io.h"
 #include "runtime/ps2_vu1.h"
 #include "runtime/gs/ps2_gif_arbiter.h"
@@ -20,6 +21,9 @@
 #include <string>
 #include <vector>
 #include <cstdlib>
+#else
+#include "vu1_kit.h"
+#endif
 
 // A file-level constant rather than a function-local static (see kSimdClipEnabled).
 static const bool kVu1JrDelayedVi = [] { const char *v = std::getenv("PS2X_VU1_JR_DELAYED_VI"); return v && *v == '1'; }();
@@ -56,6 +60,7 @@ namespace vu1_impl
         return freeMask == 0u ? -1 : std::countr_zero(freeMask);
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     struct Vu1PacketSink
     {
         std::vector<std::vector<uint8_t>> packets;
@@ -63,10 +68,12 @@ namespace vu1_impl
     };
 
     inline thread_local Vu1PacketSink *packetSink = nullptr;
+#endif
 }
 
 using namespace vu1_impl;
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
 // On hardware, VU0 data addresses 0x4000-0x43FF (qwords 0x400-0x43F) reach VU1's registers: VF at 0x400-0x41F, VI at
 // 0x420-0x42F, then the control registers (status at 0x430, MAC 0x431, clip 0x432...). That window is the only way
 // anything outside VU1 can read VU1's status flag. The runtime does not map it, and vu1_recomp stops accumulating
@@ -280,6 +287,7 @@ namespace vu1_split
     }
 }
 
+#endif
 VU1_FORCE_INLINE float VU1Interpreter::broadcast(const float *vf, uint8_t bc)
 {
     return normalizeOperand(vf[bc & 3u]);
@@ -927,6 +935,7 @@ VU1_FORCE_INLINE void VU1Interpreter::queueAccWrite(uint8_t laneMask, const floa
     noteReadyCycle(write.readyCycle);
 }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
 inline void VU1Interpreter::commitReadyPipelines()
 {
     if (m_cycle < m_nextCommitCycle)
@@ -1206,6 +1215,7 @@ inline void VU1Interpreter::startXgkick(uint32_t qwordAddress)
     m_xgkick.cycleCredit = 1u; // XGKICK's issue cycle counts toward PATH1.
     m_xgkick.issueCycle = m_cycle;
 }
+#endif
 
 VU1_FORCE_INLINE void VU1Interpreter::advanceOneCycle()
 {
@@ -1317,6 +1327,7 @@ VU1_FORCE_INLINE void VU1Interpreter::markPairWrites(const DecodedInstructionPai
         }
     }
 }
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
 
 
 namespace vu1_impl
@@ -2617,6 +2628,7 @@ inline void VU1Interpreter::execLower(uint32_t instr, uint8_t *vuData, uint32_t 
         break;
     }
 }
+#endif
 
 struct Vu1RunArgs
 {
@@ -2688,6 +2700,7 @@ inline constexpr uint64_t kVu0LeanCycleGap = 64u;
 
 struct VU1InterpreterAccess
 {
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     // VU1Interpreter::reset() without its resetScheduler(): for callers that run execute() right after, which resets
     // the scheduler itself (VU0 micro mode did both on every VCALLMS, two rounds of clearing the pipelines).
     static void resetStateOnly(VU1Interpreter &vu)
@@ -2863,6 +2876,7 @@ struct VU1InterpreterAccess
         }
     }
 
+#endif
     enum class StepResult : uint8_t
     {
         Continue,
@@ -3940,6 +3954,7 @@ struct VU1InterpreterAccess
         return value;
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     static void xgkickAdvance(VU1Interpreter &vu, uint64_t cycles)
     {
         auto &x = vu.m_xgkick;
@@ -3973,6 +3988,12 @@ struct VU1InterpreterAccess
         if (x.active)
             x.cycleCredit = remainder;
     }
+#else
+    static void xgkickAdvance(VU1Interpreter &vu, uint64_t cycles)
+    {
+        g_host->vu1KickAdvance(&vu, cycles);
+    }
+#endif
 
     static VU1_FORCE_INLINE void xgkickSync(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle)
     {
@@ -3992,6 +4013,7 @@ struct VU1InterpreterAccess
         stq(vu, ctx, cycle, address, _mm_castsi128_ps(_mm_set1_epi32(static_cast<int32_t>(static_cast<uint16_t>(vi & 0xFFFF)))), dest);
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     static uint64_t xgkickRun(VU1Interpreter &vu, uint64_t maxCycles)
     {
         const uint32_t credit = vu.m_xgkick.cycleCredit;
@@ -4002,6 +4024,12 @@ struct VU1InterpreterAccess
         const uint64_t copies = (vu.m_xgkick.copiedBytes - copiedBefore) / 16u;
         return copies == 0u ? 0u : 2u * copies - credit;
     }
+#else
+    static uint64_t xgkickRun(VU1Interpreter &vu, uint64_t maxCycles)
+    {
+        return g_host->vu1KickRun(&vu, maxCycles);
+    }
+#endif
 
     static bool xgkickStall(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t &cycle, uint64_t regReady, uint64_t budget)
     {
@@ -4033,12 +4061,19 @@ struct VU1InterpreterAccess
         return true;
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     static VU1_FORCE_INLINE void xgkickStart(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, int32_t vi)
     {
         vu.m_cycle = cycle;
         vu.startXgkick(static_cast<uint32_t>(static_cast<uint16_t>(vi)));
         ctx.xgkickDone = cycle;
     }
+#else
+    static VU1_FORCE_INLINE void xgkickStart(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, int32_t vi)
+    {
+        g_host->vu1KickStart(&vu, &ctx, cycle, vi);
+    }
+#endif
 
     static VU1_FORCE_INLINE void divOp(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, float numRaw, float denRaw)
     {
@@ -4101,6 +4136,7 @@ struct VU1InterpreterAccess
         loadFlags(vu, ctx);
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     static void genericLower(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, uint32_t lower, uint32_t upper)
     {
         vu.m_cycle = cycle;
@@ -4128,6 +4164,12 @@ struct VU1InterpreterAccess
             ctx.xgkickDone = cycle;
         loadFlags(vu, ctx);
     }
+#else
+    static void genericLower(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, uint32_t lower, uint32_t upper)
+    {
+        g_host->vu1Lower(&vu, &ctx, cycle, lower, upper);
+    }
+#endif
 
     static void materializeWrites(VU1Interpreter &vu)
     {
@@ -4165,6 +4207,7 @@ struct VU1InterpreterAccess
         vu.m_accWriteValid = 0u;
     }
 
+#ifndef LD_GAME_KIT // not in the game code a player compiles (tools/gamekit)
     static StepResult runFast(VU1Interpreter &vu, const Vu1RunArgs &args, const FastBlock *table, uint32_t entries)
     {
         if (vu.m_state.branchPending || vu.m_state.ebit || vu.m_state.haltAfterDelaySlot || vu.m_stopRequested ||
@@ -4224,6 +4267,12 @@ struct VU1InterpreterAccess
         vu.m_state.cycles = ctx.cycle;
         return result;
     }
+#else
+    static StepResult runFast(VU1Interpreter &vu, const Vu1RunArgs &args, const FastBlock *table, uint32_t entries)
+    {
+        return static_cast<StepResult>(g_host->vu1Run(&vu, &args, table, entries));
+    }
+#endif
 
     static VU1_FORCE_INLINE StepResult stepPair(VU1Interpreter &vu,
                                                 const VU1Interpreter::DecodedInstructionPair &decoded,

@@ -1,0 +1,15 @@
+#pragma once
+#include <immintrin.h>
+inline __attribute__((always_inline)) float fabsf(float v) { return __builtin_fabsf(v); }
+namespace std
+{
+    inline __attribute__((always_inline)) float fabs(float v) { return __builtin_fabsf(v); }
+    inline __attribute__((always_inline)) float sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+    inline double fabs(double v) { return __builtin_fabs(v); }
+    inline long double fabs(long double v) { return __builtin_fabsl(v); }
+    inline double sqrt(double v) { return _mm_cvtsd_f64(_mm_sqrt_pd(_mm_set_sd(v))); }
+    inline long double sqrt(long double v) { return sqrt(static_cast<double>(v)); } // the same 8 bytes on Windows
+    inline bool signbit(float v) { return __builtin_signbitf(v); }
+    inline bool signbit(double v) { return __builtin_signbit(v); }
+    inline bool signbit(long double v) { return __builtin_signbitl(v); }
+}

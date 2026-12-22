@@ -63,7 +63,12 @@ function(godhand_clang_pch clangExe)
 endfunction()
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/clang_objects")
 
-if(NOT EXISTS "${GODHAND_GENERATED_DIR}/register_functions.cpp")
+# GODHAND_GAME_DLL=ON: the program for the public download, with no game code in it. The player's setup makes game.dll from
+# their own disc (tools/gamekit) and godhand/game_library.cpp loads it.
+option(GODHAND_GAME_DLL "Leave the game code out and load it from game.dll" OFF)
+if(GODHAND_GAME_DLL)
+    set(GODHAND_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/no_game_code")
+elseif(NOT EXISTS "${GODHAND_GENERATED_DIR}/register_functions.cpp")
     if(GODHAND_BUILD_RECOMP)
         # Configure for building ps2_recomp only (build.py generate on a fresh tree): no godhand target yet.
         message(WARNING
@@ -141,7 +146,9 @@ message(STATUS "God Hand: runtime setHeadless available: ${GODHAND_RUNTIME_HAS_S
 
 # Reuse an already-built game code library when only host sources change (the full EE build is long).
 set(GODHAND_GAME_CODE_LIBRARY "" CACHE FILEPATH "Reuse an unchanged generated EE library for host-only builds")
-if(GODHAND_GAME_CODE_LIBRARY)
+if(GODHAND_GAME_DLL)
+    add_library(godhand_game_code INTERFACE)
+elseif(GODHAND_GAME_CODE_LIBRARY)
     if(NOT EXISTS "${GODHAND_GAME_CODE_LIBRARY}")
         message(FATAL_ERROR "Cached generated EE library does not exist: ${GODHAND_GAME_CODE_LIBRARY}")
     endif()
@@ -240,6 +247,9 @@ endif()
 # includes its own "<mod>_functions.h" from its folder). godhand_generated/godhand/module_index.cpp lists the packs
 # (and keeps the linker from dropping them).
 set(GODHAND_MODULES_DIR "${CMAKE_SOURCE_DIR}/generated_modules")
+if(GODHAND_GAME_DLL)
+    set(GODHAND_MODULES_DIR "${GODHAND_GENERATED_DIR}")
+endif()
 file(GLOB GODHAND_MODULE_PACKS CONFIGURE_DEPENDS "${GODHAND_MODULES_DIR}/*/*_pack.cpp")
 set(GODHAND_MODULE_SOURCES "")
 set(GODHAND_MODULE_DECLS "")
@@ -298,7 +308,14 @@ file(WRITE "${GODHAND_MODULE_INDEX}.tmp"
     "}\n")
 file(COPY_FILE "${GODHAND_MODULE_INDEX}.tmp" "${GODHAND_MODULE_INDEX}" ONLY_IF_DIFFERENT)
 
+if(GODHAND_GAME_DLL)
+    set(GODHAND_MODULE_INDEX godhand/game_library.cpp)
+endif()
 add_executable(godhand ${GODHAND_HOST_SOURCES} "${GODHAND_MODULE_INDEX}")
+if(GODHAND_GAME_DLL)
+    target_include_directories(godhand PRIVATE "${CMAKE_SOURCE_DIR}/runtime/ps2xRuntime/src/lib/vu")
+    target_compile_definitions(godhand PRIVATE GODHAND_GAME_DLL=1 GODHAND_HAS_VU1_PROGRAMS=1)
+endif()
 if(GODHAND_MODULE_LIBRARIES)
     target_link_libraries(godhand PRIVATE ${GODHAND_MODULE_LIBRARIES})
 endif()

@@ -4,6 +4,7 @@ Newest first. Each fix is commented in the code where it was made.
 
 ## December 21, 2026: Level Die
 
+- **A download with no game code in it:** the program loads the game's code from `game.dll` (`GODHAND_GAME_DLL`, `src/godhand/game_library.cpp`), and a setup in the launcher makes that file from the player's own disc image with the Clang compiler in the folder (`tools/gamekit`). Nothing has to be installed.
 - **New name**, with its own logo, icon and settings file (`leveldie.ini`; an older `godhand.ini` is taken over once).
 - **Bring your own disc:** the program asks for your disc image, checks it and remembers it. `extract_assets.py` does the same for a build.
 - **New in-game menu and launcher:** one screen with a page list, the same pages and look in both. Fixed on the way: the menu's effect

@@ -77,6 +77,10 @@
 extern "C" __declspec(dllexport) unsigned long NvOptimusEnablement = 1;
 #endif
 
+#if GODHAND_GAME_DLL
+#include "godhand/game_library.h"
+#endif
+
 #if GODHAND_HAS_VU1_PROGRAMS
 void registerGeneratedVu1Programs(); // generated/vu1/vu1_programs.cpp (VU1 microcode compiled ahead of time)
 #endif
@@ -142,7 +146,11 @@ namespace
             __cpuidex(regs, 7, 0);
             avx2 = osAvx && (regs[1] & (1 << 5)) != 0;
         }
+#if GODHAND_GAME_DLL
+        const bool needAvx2 = true; // game.dll is built with it (tools/gamekit/build_game.py)
+#else
         const bool needAvx2 = std::string_view(GODHAND_ARCH_NAME) == "AVX2";
+#endif
         std::fprintf(stderr, "[cpu] SSE4.1 %s, AVX2 %s; build %s\n", sse41 ? "yes" : "NO", avx2 ? "yes" : "no", GODHAND_ARCH_NAME);
         const char *missing = !sse41 ? "SSE4.1" : (needAvx2 && !avx2 ? "AVX2" : nullptr);
         if (!missing)
@@ -1096,6 +1104,17 @@ int main(int argc, char *argv[])
         ps2_host_display::setStartMaximized(!headless && envFlag("GODHAND_START_MAXIMIZED", false));
         ps2_host_display::setStartFullscreen(!headless && envFlag("GODHAND_START_FULLSCREEN", false));
         godhand::waitForSplash();
+#if GODHAND_GAME_DLL
+        if (!godhand::loadGameLibrary(exeDir))
+        {
+            GH_ERROR(Boot, "game.dll is missing or was made by another version: run the setup");
+            if (!headless)
+                MessageBoxW(nullptr, L"The game has not been set up yet, or it was set up by another version.\n\nOpen Level Die Launcher and it will do that from your disc image.",
+                            L"Level Die", MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND);
+            std::fflush(stdout);
+            std::_Exit(kExitInitFailed);
+        }
+#endif
         if (!runtime.initialize("Level Die"))
         {
             GH_ERROR(Boot, "runtime initialization failed");
