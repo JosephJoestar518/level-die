@@ -50,6 +50,8 @@ play too. **Do not share your `game.dll`**: it is the game's own code, translate
 
 ## Everything that was done
 
+This covers the whole project, including the [original port by LasVola](https://github.com/LasVola/godhand-recomp) that Level Die started from.
+
 **The game on a PC**
 - The main program (over 10,000 pieces of code) and 81 rooms, menus and events recompiled from PS2 code to PC code.
 - The PS2's graphics, sound, controller, memory card and disc hardware replaced by PC versions, on top of the projects under Credits.
@@ -151,8 +153,9 @@ Some 3D effects run on the PS2's VU1 coprocessor. For full speed they are compil
 - [Ace Combat 5 static recompilation](https://github.com/sal063/Ace-Combat-5-Static-recompilation): the movie decoder
   (Apache-2.0).
 - [LucasPicoli/god-hand-decomp](https://github.com/LucasPicoli/god-hand-decomp): function names and boundaries.
-- This port: built with AI assistance (Claude Code by Anthropic, with OpenAI Codex), directed and play-tested by
-  LasVola (October 2026).
+- [God Hand Recompiled](https://github.com/LasVola/godhand-recomp) by LasVola (October 2026, GPL-3.0): the original PC port that Level Die
+  is built on and continues.
+- Both were made with AI assistance (Claude Code by Anthropic; the original also with OpenAI Codex).
 
 The code here is GPL-3.0 ([LICENSE](LICENSE)), like PS2Recomp. Third-party licenses are in `docs/licenses/` and the
 `thirdparty/` folders. **No game data is included.** God Hand is a trademark of Capcom. This project is not affiliated with Capcom or Clover Studio.
