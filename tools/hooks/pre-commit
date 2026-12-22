@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit with game data, programs, pictures or private folder names in it (tools/audit_repo.py).
+# Turn it on once: git config core.hooksPath tools/hooks
+python -I tools/audit_repo.py --staged || { echo "Commit stopped: see the files above."; exit 1; }

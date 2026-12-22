@@ -1,0 +1,2017 @@
+{
+  "_about": "Every player option, shared by the launcher and the in-game menu. Each item saves to leveldie.ini (section, key) or cheats.pnach. A choice's \"set\" also writes other keys. \"default\" is what the game does when the key is missing. \"requires\" greys an item out unless another item has that value.",
+  "version": 1,
+  "pages": [
+    {
+      "id": "graphics",
+      "title": "Graphics",
+      "subtitle": "How the game looks",
+      "items": [
+        {
+          "id": "native_enabled",
+          "type": "toggle",
+          "label": "Native renderer",
+          "key": "Enabled",
+          "default": "1",
+          "section": "NativeRenderer",
+          "help": "Draws the game on your graphics card from its own models, with extra frames in between the game's 60 updates: 120 a second on a 120 Hz screen. Off = the compatibility renderer.",
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "native_preset",
+          "type": "choice",
+          "label": "Preset",
+          "key": "Preset",
+          "default": "custom",
+          "section": "NativeRenderer",
+          "help": "Fills in the settings below. Polished: soft bloom, richer colors, sharp textures (the default). Original: as on the PS2. Clean: smooth edges, no added glow. Remaster: Polished with smooth edges and soft shading, for a strong graphics card. High quality: everything with shadows, at 60 frames.",
+          "options": [
+            {
+              "label": "Custom",
+              "value": "custom"
+            },
+            {
+              "label": "Polished",
+              "value": "polished",
+              "items": {
+                "native_scale": "0",
+                "native_msaa": "0",
+                "native_fxaa": "0",
+                "native_mipmaps": "2",
+                "native_aniso": "16",
+                "native_sharpen": "0.3",
+                "native_deband": "1",
+                "native_bloom": "0.25",
+                "native_blur": "0",
+                "native_ssao": "0",
+                "native_outline": "0",
+                "native_hdr": "0",
+                "native_shadows": "0",
+                "native_fps": "120",
+                "native_frame_cap": "0",
+                "native_vibrance": "0.2",
+                "native_vignette": "0"
+              }
+            },
+            {
+              "label": "Original",
+              "value": "original",
+              "items": {
+                "native_scale": "0",
+                "native_msaa": "0",
+                "native_fxaa": "0",
+                "native_mipmaps": "0",
+                "native_aniso": "1",
+                "native_sharpen": "0",
+                "native_deband": "0",
+                "native_bloom": "0",
+                "native_blur": "0",
+                "native_ssao": "0",
+                "native_outline": "0",
+                "native_hdr": "0",
+                "native_shadows": "0",
+                "native_fps": "120",
+                "native_frame_cap": "0",
+                "native_vibrance": "0",
+                "native_vignette": "0"
+              }
+            },
+            {
+              "label": "Clean",
+              "value": "clean",
+              "items": {
+                "native_scale": "0",
+                "native_msaa": "2",
+                "native_fxaa": "0",
+                "native_mipmaps": "2",
+                "native_aniso": "16",
+                "native_sharpen": "0.3",
+                "native_deband": "1",
+                "native_bloom": "0",
+                "native_blur": "0",
+                "native_ssao": "0",
+                "native_outline": "0",
+                "native_hdr": "0",
+                "native_shadows": "0",
+                "native_fps": "120",
+                "native_frame_cap": "0",
+                "native_vibrance": "0",
+                "native_vignette": "0"
+              }
+            },
+            {
+              "label": "Remaster",
+              "value": "remaster",
+              "items": {
+                "native_scale": "0",
+                "native_msaa": "2",
+                "native_fxaa": "0",
+                "native_mipmaps": "2",
+                "native_aniso": "16",
+                "native_sharpen": "0.3",
+                "native_deband": "1",
+                "native_bloom": "0.25",
+                "native_blur": "0",
+                "native_ssao": "0.5",
+                "native_outline": "0",
+                "native_hdr": "0",
+                "native_shadows": "0",
+                "native_fps": "120",
+                "native_frame_cap": "0",
+                "native_vibrance": "0.2",
+                "native_vignette": "0"
+              }
+            },
+            {
+              "label": "High quality, 60 frames",
+              "value": "hq60",
+              "items": {
+                "native_scale": "0",
+                "native_msaa": "4",
+                "native_fxaa": "0",
+                "native_mipmaps": "2",
+                "native_aniso": "16",
+                "native_sharpen": "0.3",
+                "native_deband": "1",
+                "native_bloom": "0",
+                "native_blur": "0",
+                "native_ssao": "1",
+                "native_outline": "0",
+                "native_hdr": "0",
+                "native_shadows": "1",
+                "native_shadow_size": "2048",
+                "native_fps": "60",
+                "native_frame_cap": "60",
+                "native_vibrance": "0",
+                "native_vignette": "0"
+              }
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_scale",
+          "type": "choice",
+          "label": "Resolution",
+          "key": "ResolutionScale",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "The size the picture is drawn at. Window size is the sharpest for your screen. Higher multiples of the PS2's 512x448 smooth edges further but cost more.",
+          "options": [
+            {
+              "label": "Window size",
+              "value": "0"
+            },
+            {
+              "label": "1x (512x448)",
+              "value": "1"
+            },
+            {
+              "label": "2x (1024x896)",
+              "value": "2"
+            },
+            {
+              "label": "3x (1536x1344)",
+              "value": "3"
+            },
+            {
+              "label": "4x (2048x1792)",
+              "value": "4"
+            },
+            {
+              "label": "5x (2560x2240)",
+              "value": "5"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_msaa",
+          "type": "segmented",
+          "label": "Anti-aliasing (MSAA)",
+          "key": "Msaa",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "Smooth edges on models and on cut-out textures such as fences and hair. The most work for the graphics card, above all in smoke.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "2x",
+              "value": "2"
+            },
+            {
+              "label": "4x",
+              "value": "4"
+            },
+            {
+              "label": "8x",
+              "value": "8"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_fxaa",
+          "type": "toggle",
+          "label": "FXAA",
+          "key": "Fxaa",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "A cheap edge filter over the finished picture. Softer than MSAA, and it also touches HUD text.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_mipmaps",
+          "type": "segmented",
+          "label": "Texture filtering",
+          "key": "Mipmaps",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "Far textures without shimmer. Off is the PS2's look.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "Mipmaps",
+              "value": "1"
+            },
+            {
+              "label": "Trilinear",
+              "value": "2"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_aniso",
+          "type": "segmented",
+          "label": "Anisotropic filtering",
+          "key": "Anisotropic",
+          "default": "1",
+          "section": "NativeRenderer",
+          "help": "Floors and walls stay sharp at steep angles (turns trilinear on).",
+          "options": [
+            {
+              "label": "Off",
+              "value": "1"
+            },
+            {
+              "label": "2x",
+              "value": "2"
+            },
+            {
+              "label": "4x",
+              "value": "4"
+            },
+            {
+              "label": "8x",
+              "value": "8"
+            },
+            {
+              "label": "16x",
+              "value": "16"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "hd_pack",
+          "type": "toggle",
+          "label": "HD texture pack",
+          "key": "PS2X_PCSX2_TEXTURES",
+          "default": "1",
+          "help": "Uses the replacement textures from the folder below. About 15% slower.",
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "hd_folder",
+          "type": "path",
+          "label": "Pack folder",
+          "key": "PS2X_PCSX2_TEXTURE_DIR",
+          "default": "",
+          "help": "The pack's SLUS-21503 folder.",
+          "requires": {
+            "item": "hd_pack",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_shadows",
+          "type": "slider",
+          "label": "Shadows",
+          "key": "Shadows",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "Shadows cast by the stage and the characters from one sun above. The scene is drawn twice, so it needs a strong graphics card.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_shadow_size",
+          "type": "segmented",
+          "label": "Shadow sharpness",
+          "key": "ShadowSize",
+          "default": "2048",
+          "section": "NativeRenderer",
+          "help": "How sharp the shadows are. 4096 costs more.",
+          "options": [
+            {
+              "label": "1024",
+              "value": "1024"
+            },
+            {
+              "label": "2048",
+              "value": "2048"
+            },
+            {
+              "label": "4096",
+              "value": "4096"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_ssao",
+          "type": "slider",
+          "label": "Ambient shading (SSAO)",
+          "key": "Ssao",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "Soft shade in creases and where things meet.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_bloom",
+          "type": "slider",
+          "label": "Bloom",
+          "key": "Bloom",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "A soft glow around bright light such as fire and lamps.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_vibrance",
+          "type": "slider",
+          "label": "Richer colors",
+          "key": "Vibrance",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "Makes dull colors stronger and leaves strong ones alone.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_vignette",
+          "type": "slider",
+          "label": "Vignette",
+          "key": "Vignette",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "Darkens the corners of the picture a little.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_sharpen",
+          "type": "slider",
+          "label": "Sharpen",
+          "key": "Sharpen",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "AMD's contrast-adaptive sharpening over the picture.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_deband",
+          "type": "toggle",
+          "label": "Deband",
+          "key": "Deband",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "Smooths the steps in gradients such as the sky.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_blur",
+          "type": "slider",
+          "label": "Motion blur",
+          "key": "MotionBlur",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "A short trail behind what moves (the HUD's changing parts too).",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_outline",
+          "type": "slider",
+          "label": "Outline",
+          "key": "Outline",
+          "default": "0",
+          "min": 0,
+          "max": 100,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "A dark line around models and the stage's edges (the HUD gets one too).",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_hdr",
+          "type": "toggle",
+          "label": "HDR blending",
+          "key": "Hdr",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "Colors blended as light: smoke, glow and fire look softer and brighter than on the PS2. Needs a strong graphics card.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_exposure",
+          "type": "slider",
+          "label": "Exposure",
+          "key": "Exposure",
+          "default": "1",
+          "min": 50,
+          "max": 200,
+          "scale": 100,
+          "suffix": "%",
+          "section": "NativeRenderer",
+          "help": "How bright the picture goes into the HDR tonemap.",
+          "requires": {
+            "item": "native_hdr",
+            "value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "title": "Display",
+      "subtitle": "Window, widescreen and the on-screen display",
+      "items": [
+        {
+          "id": "fullscreen",
+          "type": "toggle",
+          "label": "Start in full screen",
+          "section": "Video",
+          "key": "StartFullscreen",
+          "default": "0",
+          "help": "F11 switches between full screen and a window while playing."
+        },
+        {
+          "id": "widescreen",
+          "live": true,
+          "type": "choice",
+          "label": "Widescreen",
+          "key": "GODHAND_ANAMORPHIC",
+          "default": "",
+          "help": "Shows more of the world at normal proportions, and keeps the HUD at the screen edges. Physics and hitboxes don't change. More on screen can lower the frame rate a little.",
+          "options": [
+            {
+              "label": "Off (original 4:3)",
+              "value": "",
+              "set": {
+                "GODHAND_HUD_ASPECT": "",
+                "PS2X_PCSX2_STRETCH": "0",
+                "GODHAND_WIDESCREEN": ""
+              }
+            },
+            {
+              "label": "16:9",
+              "value": "1.778",
+              "set": {
+                "GODHAND_HUD_ASPECT": "1.778",
+                "PS2X_PCSX2_STRETCH": "1",
+                "GODHAND_WIDESCREEN": ""
+              }
+            },
+            {
+              "label": "21:9",
+              "value": "2.389",
+              "set": {
+                "GODHAND_HUD_ASPECT": "2.389",
+                "PS2X_PCSX2_STRETCH": "1",
+                "GODHAND_WIDESCREEN": ""
+              }
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "hud_area",
+          "type": "choice",
+          "label": "HUD position",
+          "section": "Video",
+          "key": "HudArea",
+          "default": "",
+          "help": "Where the widescreen HUD sits: at the screen's edges, at the edges of a 16:9 box in the middle (easier to see on an ultrawide screen), or where the PS2 has it.",
+          "options": [
+            {
+              "label": "Screen edges",
+              "value": ""
+            },
+            {
+              "label": "16:9 box",
+              "value": "1.778"
+            },
+            {
+              "label": "PS2 place (4:3)",
+              "value": "1.333"
+            }
+          ],
+          "requires": {
+            "item": "widescreen",
+            "not": ""
+          }
+        },
+        {
+          "id": "camera_zoom",
+          "live": true,
+          "type": "segmented",
+          "label": "Camera distance",
+          "key": "GODHAND_CAMERA_ZOOM",
+          "default": "0",
+          "help": "Moves the gameplay camera farther from Gene. Cutscenes keep their framing. It can clip through scenery in tight spaces.",
+          "options": [
+            {
+              "label": "Original",
+              "value": "0"
+            },
+            {
+              "label": "+10%",
+              "value": "10"
+            },
+            {
+              "label": "+20%",
+              "value": "20"
+            },
+            {
+              "label": "+30%",
+              "value": "30"
+            },
+            {
+              "label": "+40%",
+              "value": "40"
+            }
+          ]
+        },
+        {
+          "id": "vsync",
+          "type": "segmented",
+          "label": "VSync",
+          "key": "PS2X_PCSX2_VSYNC",
+          "default": "2",
+          "help": "On gave the least screen tearing in testing. Low lag can feel more responsive. Off can tear.",
+          "options": [
+            {
+              "label": "On",
+              "value": "1",
+              "set": {
+                "PS2X_VSYNC": "1"
+              }
+            },
+            {
+              "label": "Low lag",
+              "value": "2",
+              "set": {
+                "PS2X_VSYNC": "1"
+              }
+            },
+            {
+              "label": "Off",
+              "value": "0",
+              "set": {
+                "PS2X_VSYNC": "0"
+              }
+            }
+          ]
+        },
+        {
+          "id": "native_frame_cap",
+          "type": "segmented",
+          "label": "Frame cap with VSync",
+          "key": "FrameCap",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "At most this many frames a second with VSync on, each shown for a whole number of refreshes.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "30",
+              "value": "30"
+            },
+            {
+              "label": "60",
+              "value": "60"
+            },
+            {
+              "label": "120",
+              "value": "120"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_guard",
+          "type": "toggle",
+          "label": "Keep the game at full speed",
+          "key": "KeepGameSpeed",
+          "default": "1",
+          "section": "NativeRenderer",
+          "help": "When a fight is too much for the graphics card at 120 frames, an even 60 for a few seconds instead of an uneven rate, so the game itself never slows down.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_fps",
+          "type": "segmented",
+          "label": "Frame rate without VSync",
+          "key": "FrameRate",
+          "default": "120",
+          "section": "NativeRenderer",
+          "help": "Frames a second when VSync is off. With VSync on, one frame per refresh of the screen.",
+          "options": [
+            {
+              "label": "60",
+              "value": "60"
+            },
+            {
+              "label": "120",
+              "value": "120"
+            },
+            {
+              "label": "144",
+              "value": "144"
+            },
+            {
+              "label": "240",
+              "value": "240"
+            }
+          ],
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_show_fps",
+          "type": "toggle",
+          "label": "Show frame rate",
+          "key": "ShowFrameRate",
+          "default": "0",
+          "section": "NativeRenderer",
+          "help": "Frames a second in the top left corner.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "show_fps",
+          "live": true,
+          "type": "toggle",
+          "label": "Show the FPS counter",
+          "key": "PS2X_SHOW_FPS",
+          "default": "0",
+          "help": "Shows game speed and frame times in a corner. F3 switches it while playing."
+        },
+        {
+          "id": "menu_scale",
+          "type": "choice",
+          "label": "In-game menu size",
+          "key": "PS2X_PCSX2_MENU_SCALE",
+          "default": "1",
+          "help": "The F1 menu grows with the screen on its own; this makes it smaller or larger than that.",
+          "options": [
+            {
+              "label": "Small",
+              "value": "0.8"
+            },
+            {
+              "label": "Normal",
+              "value": "1"
+            },
+            {
+              "label": "Large",
+              "value": "1.25"
+            },
+            {
+              "label": "Very large",
+              "value": "1.5"
+            }
+          ]
+        },
+        {
+          "id": "skip_logos",
+          "type": "toggle",
+          "label": "Skip the opening logos",
+          "key": "SkipLogos",
+          "default": "1",
+          "section": "Run",
+          "help": "The game opens on its title screen. Off = the company logos and warnings first, as on the disc."
+        },
+        {
+          "id": "splash",
+          "type": "toggle",
+          "label": "Splash screen",
+          "section": "Run",
+          "key": "Splash",
+          "default": "1",
+          "help": "The Level Die logo shows while the game starts."
+        },
+        {
+          "id": "loading_splash",
+          "type": "toggle",
+          "label": "Logo on loading screens",
+          "section": "Run",
+          "key": "LoadingSplash",
+          "default": "1",
+          "help": "The Level Die logo in place of the game's Now Loading screen between areas (native renderer)."
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "subtitle": "Sound options",
+      "items": [
+        {
+          "id": "reverb",
+          "live": true,
+          "type": "toggle",
+          "label": "Reverb",
+          "key": "PS2X_SPU2_REVERB",
+          "default": "1",
+          "help": "The PS2's room echo. Off sounds drier."
+        },
+        {
+          "id": "music_fix",
+          "type": "toggle",
+          "label": "Keep music channels aligned",
+          "key": "GODHAND_ADX_STEREO_FIX",
+          "default": "1",
+          "help": "Stops the music from splitting into a misaligned copy during slowdowns."
+        }
+      ]
+    },
+    {
+      "id": "gameplay",
+      "title": "Gameplay",
+      "subtitle": "How the game plays",
+      "items": [
+        {
+          "id": "player_skin",
+          "type": "choice",
+          "label": "Your look",
+          "key": "GODHAND_SKIN_P1",
+          "default": "",
+          "help": "Gene in another fighter's body, with Gene's moves, in every room. Restart the game to apply.",
+          "options": [
+            {
+              "label": "Gene",
+              "value": ""
+            },
+            {
+              "label": "Azel",
+              "value": "256"
+            },
+            {
+              "label": "Shannon",
+              "value": "252"
+            },
+            {
+              "label": "The Great Sensei",
+              "value": "21f"
+            },
+            {
+              "label": "Elvis (the joke one)",
+              "value": "203/50"
+            }
+          ]
+        },
+        {
+          "id": "enemy_skin",
+          "type": "choice",
+          "label": "Everyone else's look",
+          "key": "GODHAND_SKIN_ENEMIES",
+          "default": "",
+          "help": "Every enemy in one fighter's body, keeping their own moves. All fat guy mode: pick the big Evil Stooge here and Elvis under Your look. Restart the game to apply.",
+          "options": [
+            {
+              "label": "As they are",
+              "value": ""
+            },
+            {
+              "label": "The big Evil Stooge (all fat guy mode)",
+              "value": "206/0b"
+            },
+            {
+              "label": "All Elvis",
+              "value": "203/50"
+            },
+            {
+              "label": "All Azel",
+              "value": "256"
+            },
+            {
+              "label": "All Great Sensei",
+              "value": "21f"
+            }
+          ]
+        },
+        {
+          "id": "character",
+          "type": "choice",
+          "label": "Costume",
+          "key": "GODHAND_CHARACTER",
+          "default": "",
+          "help": "Changes Gene's look without changing your save. His moves stay the same.",
+          "options": [
+            {
+              "label": "From your save",
+              "value": ""
+            },
+            {
+              "label": "Standard coat",
+              "value": "0"
+            },
+            {
+              "label": "Dark coat",
+              "value": "1"
+            },
+            {
+              "label": "Silver and red",
+              "value": "2"
+            },
+            {
+              "label": "Silver and red, variant",
+              "value": "3"
+            },
+            {
+              "label": "White karate gi",
+              "value": "4"
+            },
+            {
+              "label": "White karate gi, variant",
+              "value": "5"
+            },
+            {
+              "label": "Feathered leopard",
+              "value": "6"
+            },
+            {
+              "label": "Leopard, variant",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "id": "skin_voices",
+          "type": "toggle",
+          "label": "Skins speak with their own voice",
+          "key": "GODHAND_SKIN_VOICES",
+          "default": "1",
+          "help": "Dressed as someone else, Gene's grunts and hurt sounds become that character's. Restart the game to apply.",
+          "requires": {
+            "item": "player_skin",
+            "not": ""
+          }
+        },
+        {
+          "id": "run_button",
+          "live": true,
+          "type": "toggle",
+          "label": "Dash with L3",
+          "key": "GODHAND_RUN_BUTTON",
+          "default": "1",
+          "help": "Click the left stick while moving and Gene dashes, as in modern games. F does the same on the keyboard. Double tapping still works."
+        },
+        {
+          "id": "solid_enemies",
+          "live": true,
+          "type": "toggle",
+          "label": "Keep enemies solid near the camera",
+          "key": "GODHAND_NO_NEAR_FADE",
+          "default": "0",
+          "help": "Turns off the game's fade of models that get close to the camera."
+        },
+        {
+          "id": "menu_pause",
+          "type": "toggle",
+          "label": "Pause the game while the menu is open",
+          "key": "GODHAND_MENU_PAUSE",
+          "default": "1",
+          "help": "The in-game menu (F1, F2 or Select+Start) stops the game until it closes. Off: the game runs on behind it. Restart the game to apply."
+        }
+      ]
+    },
+    {
+      "id": "multiplayer",
+      "title": "Multiplayer",
+      "subtitle": "Two players, on this PC or online",
+      "items": [
+        {
+          "id": "coop",
+          "type": "toggle",
+          "label": "Second player (local co-op)",
+          "key": "GODHAND_COOP",
+          "default": "0",
+          "help": "A second Gene for controller 2, in every room. Enemies go for the nearer Gene. Stand by a fallen Gene for two seconds to revive him, for one God Hand orb, or half your health without one. Restart the game to apply."
+        },
+        {
+          "id": "coop_skin",
+          "type": "choice",
+          "label": "Second player's look",
+          "key": "GODHAND_SKIN_P2",
+          "default": "",
+          "help": "The second Gene in another fighter's body, with Gene's moves, in every room. Restart the game to apply.",
+          "requires": {
+            "item": "coop",
+            "value": "1"
+          },
+          "options": [
+            {
+              "label": "Gene",
+              "value": ""
+            },
+            {
+              "label": "Azel",
+              "value": "256"
+            },
+            {
+              "label": "Shannon",
+              "value": "252"
+            },
+            {
+              "label": "The Great Sensei",
+              "value": "21f"
+            },
+            {
+              "label": "Elvis (the joke one)",
+              "value": "203/50"
+            }
+          ]
+        },
+        {
+          "id": "coop_partner_bar",
+          "type": "toggle",
+          "label": "Other player's health above his head",
+          "key": "GODHAND_COOP_PARTNER_BAR",
+          "default": "1",
+          "help": "A green bar over the other Gene, like the enemies' bars. Your own health stays in the corner. Online, each PC shows the other player's. Restart the game to apply.",
+          "requires": {
+            "item": "coop",
+            "value": "1"
+          }
+        },
+        {
+          "id": "coop_friendly_fire",
+          "type": "toggle",
+          "label": "Friendly fire",
+          "key": "GODHAND_COOP_FRIENDLY_FIRE",
+          "default": "0",
+          "help": "The two Genes can hit each other by accident. The final fight of a two-player game, Gene against Gene, always has it on; a one-player game goes from the last boss to the ending and credits. Restart the game to apply."
+        },
+        {
+          "id": "net_mode",
+          "type": "choice",
+          "label": "Online play",
+          "key": "GODHAND_NET",
+          "default": "",
+          "help": "Two PCs, each running the game. The host presses Play and gets an invite to send; the other player chooses Join and pastes it. Each gets into the game with their own save; as soon as both are in, the host's room starts again for both and you play together from the host's save, with no need to change room. Two players play at 60 FPS; one player keeps the frame rate set. Restart the game to apply.",
+          "options": [
+            {
+              "label": "Off",
+              "value": ""
+            },
+            {
+              "label": "Host",
+              "value": "host"
+            },
+            {
+              "label": "Join",
+              "value": "join"
+            }
+          ]
+        },
+        {
+          "id": "net_address",
+          "type": "path",
+          "browse": false,
+          "label": "Host address",
+          "key": "GODHAND_NET_ADDRESS",
+          "default": "",
+          "help": "The invite the host sends (address:port), or just the host's IP address or name. When the host presses Play, their launcher shows the invite and copies it.",
+          "requires": {
+            "item": "net_mode",
+            "value": "join"
+          }
+        },
+        {
+          "id": "net_port",
+          "type": "path",
+          "browse": false,
+          "label": "Port",
+          "key": "GODHAND_NET_PORT",
+          "default": "27512",
+          "help": "UDP. Both players use the same one. For play over the internet, the host forwards it on their router.",
+          "requires": {
+            "item": "net_mode",
+            "not": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "cheats",
+      "title": "Cheats",
+      "subtitle": "These can be stored in your save, so back it up first if you want a clean one",
+      "items": [
+        {
+          "id": "boss_rush_unlock",
+          "live": true,
+          "type": "toggle",
+          "label": "Unlock Boss Rush",
+          "key": "GODHAND_BOSS_RUSH_UNLOCK",
+          "default": "0",
+          "help": "Puts Boss Rush on the title menu without finishing the game first. Finishing the game unlocks it for good."
+        },
+        {
+          "id": "cheat_health",
+          "live": true,
+          "type": "toggle",
+          "label": "Infinite health",
+          "key": "GODHAND_CHEAT_HEALTH",
+          "default": "0",
+          "help": "Hits never lower your health."
+        },
+        {
+          "id": "cheat_double",
+          "type": "toggle",
+          "label": "Double God Hand",
+          "key": "GODHAND_CHEAT_DOUBLE_GOD_HAND",
+          "default": "0",
+          "help": "Forces the Double God Hand costume flag."
+        },
+        {
+          "id": "cheat_gold",
+          "type": "pnach",
+          "label": "Infinite gold",
+          "help": "Holds your money at 999,999.",
+          "patches": [
+            "patch=1,EE,005686F0,word,000F423F"
+          ]
+        },
+        {
+          "id": "cheat_orbs",
+          "type": "pnach",
+          "label": "Infinite roulette orbs",
+          "help": "Keeps every God Reel orb stocked.",
+          "patches": [
+            "patch=1,EE,00568778,word,01010101"
+          ]
+        },
+        {
+          "id": "cheat_tension",
+          "type": "pnach",
+          "label": "Infinite tension",
+          "help": "Keeps the Tension gauge full.",
+          "patches": [
+            "patch=1,EE,005CB004,word,43C80000"
+          ]
+        },
+        {
+          "id": "cheat_max_tension",
+          "type": "pnach",
+          "label": "Maximum tension capacity",
+          "help": "Raises the Tension gauge limit.",
+          "patches": [
+            "patch=1,EE,005CB000,word,43C80000"
+          ]
+        },
+        {
+          "id": "cheat_die",
+          "type": "pnach",
+          "label": "Difficulty meter always Die",
+          "help": "Holds the difficulty meter at its top level.",
+          "patches": [
+            "patch=1,EE,005686EC,short,00001400"
+          ]
+        },
+        {
+          "id": "cheat_techniques",
+          "type": "pnach",
+          "label": "Have all techniques",
+          "help": "Unlocks every technique. Likely to stay in your save.",
+          "patches": [
+            "patch=1,EE,40568780,extended,001C0001",
+            "patch=1,EE,00000000,extended,00000000",
+            "patch=1,EE,105687F0,extended,00000000"
+          ]
+        },
+        {
+          "id": "cheat_knockouts",
+          "live": true,
+          "type": "choice",
+          "label": "Quick knockouts",
+          "key": "GODHAND_CHEAT_KNOCKOUTS",
+          "default": "0",
+          "help": "Two hits: an enemy's first hit leaves it on its last legs and the next one finishes it, money and all. One hit: down at once, but it drops no money.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "Two hits",
+              "value": "2"
+            },
+            {
+              "label": "One hit (no money)",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "id": "cheat_double_money",
+          "live": true,
+          "type": "toggle",
+          "label": "Double money",
+          "key": "GODHAND_CHEAT_DOUBLE_MONEY",
+          "default": "0",
+          "help": "Money you pick up counts twice, up to 999,999. Casino payouts and loaded saves are not doubled."
+        },
+        {
+          "id": "cheat_dpad_combos",
+          "type": "pnach",
+          "label": "D-pad combo sets",
+          "help": "Press Up, Down, Left or Right on its own and Gene's combo moves switch to that set. From the codes CODEPATCH+SWITCHCOMBO AMAZING GOD HAND 10.",
+          "patches": [
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568880,extended,00000040",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568884,extended,00000041",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568888,extended,00000020",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,2056888C,extended,0000001B",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568890,extended,0000004B",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568894,extended,0000004F",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,205688A4,extended,0000004D",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,205688C8,extended,00000034",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,205688EC,extended,00000019",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568910,extended,00000024",
+            "patch=1,EE,D05E8142,extended,0000FFEF",
+            "patch=1,EE,20568934,extended,00000046",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568880,extended,00000041",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568884,extended,00000013",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568888,extended,0000002A",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,2056888C,extended,0000006D",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568890,extended,0000004E",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568894,extended,00000033",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,205688A4,extended,00000036",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,205688C8,extended,00000038",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,205688EC,extended,0000004C",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568910,extended,00000039",
+            "patch=1,EE,D05E8142,extended,0000FFBF",
+            "patch=1,EE,20568934,extended,00000052",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568880,extended,0000001B",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568884,extended,0000002B",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568888,extended,0000005C",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,2056888C,extended,00000020",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568890,extended,00000050",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568894,extended,0000002F",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,205688A4,extended,0000002D",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,205688C8,extended,00000044",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,205688EC,extended,00000051",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568910,extended,0000003E",
+            "patch=1,EE,D05E8142,extended,0000FF7F",
+            "patch=1,EE,20568934,extended,00000053",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568880,extended,00000013",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568884,extended,00000040",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568888,extended,00000043",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,2056888C,extended,0000002A",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568890,extended,0000003A",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568894,extended,0000003F",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,205688A4,extended,00000042",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,205688C8,extended,00000035",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,205688EC,extended,00000021",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568910,extended,0000004E",
+            "patch=1,EE,D05E8142,extended,0000FFDF",
+            "patch=1,EE,20568934,extended,0000004A"
+          ]
+        },
+        {
+          "id": "cheat_all_reel",
+          "type": "pnach",
+          "label": "Have all God Reel moves",
+          "help": "Every roulette move is yours. Likely to stay in your save.",
+          "patches": [
+            "patch=1,EE,20568800,extended,FFFFFFFF"
+          ]
+        },
+        {
+          "id": "cheat_six_slots",
+          "type": "pnach",
+          "label": "Six technique slots from the start",
+          "help": "The combo has all six slots from the first stage. Likely to stay in your save.",
+          "patches": [
+            "patch=1,EE,E0010400,extended,00568759",
+            "patch=1,EE,0056875A,extended,00000006",
+            "patch=1,EE,E0010500,extended,0056889F",
+            "patch=1,EE,005688A0,extended,00000006",
+            "patch=1,EE,E0010400,extended,0056889F",
+            "patch=1,EE,005688A0,extended,00000006"
+          ]
+        },
+        {
+          "id": "cheat_golden_gene",
+          "type": "pnach",
+          "label": "Golden Gene",
+          "help": "Gene glows gold from head to toe. Writes his colour (red, green, blue at +0x240) through his pointer, so it works in any room.",
+          "patches": [
+            "patch=1,EE,60747A94,extended,40000000",
+            "patch=1,EE,00020001,extended,00000240",
+            "patch=1,EE,60747A94,extended,3FC00000",
+            "patch=1,EE,00020001,extended,00000244",
+            "patch=1,EE,60747A94,extended,3ECCCCCD",
+            "patch=1,EE,00020001,extended,00000248"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compat",
+      "title": "Compatibility",
+      "subtitle": "The original picture, for when the native renderer is off",
+      "items": [
+        {
+          "id": "renderer",
+          "type": "choice",
+          "label": "Renderer",
+          "section": "Video",
+          "key": "Renderer",
+          "default": "pcsx2",
+          "help": "PCSX2 is faster and supports the HD pack and the in-game menu (F1, F2 or Select+Start: settings, controls and mods, with the game paused).",
+          "options": [
+            {
+              "label": "PCSX2 (recommended)",
+              "value": "pcsx2"
+            },
+            {
+              "label": "Original",
+              "value": "native"
+            }
+          ]
+        },
+        {
+          "id": "resolution",
+          "type": "choice",
+          "label": "Internal resolution",
+          "section": "Video",
+          "key": "InternalResolution",
+          "default": "1",
+          "help": "Higher is sharper and slower. The first start at a new resolution can take several minutes.",
+          "options": [
+            {
+              "label": "1x (PS2, 512x448)",
+              "value": "1"
+            },
+            {
+              "label": "2x (1024x896)",
+              "value": "2"
+            },
+            {
+              "label": "3x (1536x1344)",
+              "value": "3"
+            },
+            {
+              "label": "4x (2048x1792)",
+              "value": "4"
+            },
+            {
+              "label": "5x (2560x2240)",
+              "value": "5"
+            },
+            {
+              "label": "6x (3072x2688)",
+              "value": "6"
+            },
+            {
+              "label": "7x (3584x3136)",
+              "value": "7"
+            },
+            {
+              "label": "8x (4096x3584)",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "id": "fps",
+          "type": "segmented",
+          "label": "Game frame rate",
+          "key": "GODHAND_FPS",
+          "default": "30",
+          "help": "60 FPS is smoother and needs a stronger PC. 30 FPS is the original game. 120 FPS is an experiment for one player (Second player and Online play stay off): fights only, as cutscenes stay at 60, and some timings may be off. It needs a 120 Hz screen, and busy fights may not reach 120.",
+          "options": [
+            {
+              "label": "120 FPS (experimental)",
+              "value": "120"
+            },
+            {
+              "label": "60 FPS",
+              "value": "60"
+            },
+            {
+              "label": "30 FPS",
+              "value": "30"
+            }
+          ]
+        },
+        {
+          "id": "fxaa",
+          "type": "toggle",
+          "label": "FXAA edge smoothing",
+          "key": "PS2X_PCSX2_FXAA",
+          "default": "1",
+          "help": "Softens jagged edges, and can blur the picture slightly.",
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "texture_filtering",
+          "type": "choice",
+          "label": "Texture filtering",
+          "key": "PS2X_PCSX2_TEXTURE_FILTERING",
+          "default": "2",
+          "help": "How textures are smoothed. Use what the game asks for unless you have a reason to change it.",
+          "options": [
+            {
+              "label": "As the game asks",
+              "value": "2"
+            },
+            {
+              "label": "Smooth everything",
+              "value": "1"
+            },
+            {
+              "label": "Smooth all but sprites",
+              "value": "3"
+            },
+            {
+              "label": "Sharp pixels",
+              "value": "0"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "trilinear",
+          "type": "choice",
+          "label": "Trilinear filtering",
+          "key": "PS2X_PCSX2_TRILINEAR",
+          "default": "-1",
+          "help": "Smooths the change between texture detail levels.",
+          "options": [
+            {
+              "label": "Automatic",
+              "value": "-1"
+            },
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "As the game asks",
+              "value": "1"
+            },
+            {
+              "label": "Forced",
+              "value": "2"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "anisotropy",
+          "type": "segmented",
+          "label": "Anisotropic filtering",
+          "key": "PS2X_PCSX2_ANISOTROPY",
+          "default": "0",
+          "help": "Keeps floors and walls sharp at steep angles.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "2x",
+              "value": "2"
+            },
+            {
+              "label": "4x",
+              "value": "4"
+            },
+            {
+              "label": "8x",
+              "value": "8"
+            },
+            {
+              "label": "16x",
+              "value": "16"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "cas",
+          "type": "choice",
+          "label": "Sharpening",
+          "key": "PS2X_PCSX2_CAS",
+          "default": "0",
+          "help": "Contrast adaptive sharpening.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "Sharpen only",
+              "value": "1"
+            },
+            {
+              "label": "Sharpen and resize",
+              "value": "2"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "cas_sharpness",
+          "type": "slider",
+          "label": "Sharpening strength",
+          "key": "PS2X_PCSX2_CAS_SHARPNESS",
+          "default": "50",
+          "min": 0,
+          "max": 100,
+          "help": "How strong the sharpening is.",
+          "requires": {
+            "item": "cas",
+            "not": "0"
+          }
+        },
+        {
+          "id": "shadeboost",
+          "type": "toggle",
+          "label": "Adjust colors",
+          "key": "PS2X_PCSX2_SHADEBOOST",
+          "default": "0",
+          "help": "Turns on the brightness, contrast, saturation and gamma sliders below.",
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "brightness",
+          "type": "slider",
+          "label": "Brightness",
+          "key": "PS2X_PCSX2_BRIGHTNESS",
+          "default": "50",
+          "min": 1,
+          "max": 100,
+          "help": "50 is unchanged.",
+          "requires": {
+            "item": "shadeboost",
+            "value": "1"
+          }
+        },
+        {
+          "id": "contrast",
+          "type": "slider",
+          "label": "Contrast",
+          "key": "PS2X_PCSX2_CONTRAST",
+          "default": "50",
+          "min": 1,
+          "max": 100,
+          "help": "50 is unchanged.",
+          "requires": {
+            "item": "shadeboost",
+            "value": "1"
+          }
+        },
+        {
+          "id": "saturation",
+          "type": "slider",
+          "label": "Saturation",
+          "key": "PS2X_PCSX2_SATURATION",
+          "default": "50",
+          "min": 1,
+          "max": 100,
+          "help": "50 is unchanged.",
+          "requires": {
+            "item": "shadeboost",
+            "value": "1"
+          }
+        },
+        {
+          "id": "gamma",
+          "type": "slider",
+          "label": "Gamma",
+          "key": "PS2X_PCSX2_GAMMA",
+          "default": "50",
+          "min": 1,
+          "max": 100,
+          "help": "50 is unchanged.",
+          "requires": {
+            "item": "shadeboost",
+            "value": "1"
+          }
+        },
+        {
+          "id": "tv_shader",
+          "type": "choice",
+          "label": "TV shader",
+          "key": "PS2X_PCSX2_TV_SHADER",
+          "default": "0",
+          "help": "Old-TV looks and extra smoothing filters.",
+          "options": [
+            {
+              "label": "None",
+              "value": "0"
+            },
+            {
+              "label": "Scanlines",
+              "value": "1"
+            },
+            {
+              "label": "Diagonal",
+              "value": "2"
+            },
+            {
+              "label": "Triangular",
+              "value": "3"
+            },
+            {
+              "label": "Wave",
+              "value": "4"
+            },
+            {
+              "label": "Lottes CRT",
+              "value": "5"
+            },
+            {
+              "label": "4xRGSS",
+              "value": "6"
+            },
+            {
+              "label": "NxAGSS",
+              "value": "7"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "present_filter",
+          "type": "segmented",
+          "label": "Screen scaling",
+          "key": "PS2X_PCSX2_PRESENT_FILTER",
+          "default": "1",
+          "help": "How the picture is scaled to your screen.",
+          "options": [
+            {
+              "label": "Sharp pixels",
+              "value": "0"
+            },
+            {
+              "label": "Smooth",
+              "value": "1"
+            },
+            {
+              "label": "Sharp smooth",
+              "value": "2"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "dithering",
+          "type": "segmented",
+          "label": "Dithering",
+          "key": "PS2X_PCSX2_DITHERING",
+          "default": "2",
+          "help": "The PS2's fine dot pattern on color gradients.",
+          "options": [
+            {
+              "label": "Off",
+              "value": "0"
+            },
+            {
+              "label": "Scaled",
+              "value": "1"
+            },
+            {
+              "label": "Unscaled",
+              "value": "2"
+            },
+            {
+              "label": "Force 32-bit",
+              "value": "3"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "blending",
+          "type": "choice",
+          "label": "Blending accuracy",
+          "key": "PS2X_PCSX2_BLENDING",
+          "default": "1",
+          "help": "Higher can fix some effects, but is slower. Maximum lowered heavy fights from 59 to about 53 FPS in testing.",
+          "options": [
+            {
+              "label": "Minimum",
+              "value": "0"
+            },
+            {
+              "label": "Basic (recommended)",
+              "value": "1"
+            },
+            {
+              "label": "Medium",
+              "value": "2"
+            },
+            {
+              "label": "High",
+              "value": "3"
+            },
+            {
+              "label": "Full",
+              "value": "4"
+            },
+            {
+              "label": "Maximum",
+              "value": "5"
+            }
+          ],
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        },
+        {
+          "id": "fit_window",
+          "type": "toggle",
+          "label": "Stretch the picture to the window",
+          "key": "GODHAND_FIT_WINDOW",
+          "default": "0",
+          "help": "Original renderer only. Widescreen handles this with the PCSX2 renderer.",
+          "requires": {
+            "item": "renderer",
+            "value": "native"
+          }
+        },
+        {
+          "id": "tear_fix",
+          "type": "toggle",
+          "label": "Reduce screen tearing",
+          "key": "PS2X_PCSX2_BLIT_SWAP_CHAIN",
+          "default": "0",
+          "help": "Uses a different way of showing each frame. It greatly reduced tearing in testing.",
+          "requires": {
+            "item": "renderer",
+            "value": "pcsx2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "subtitle": "Leave these alone unless something is wrong",
+      "items": [
+        {
+          "id": "crash_report",
+          "type": "toggle",
+          "label": "Crash reports",
+          "key": "GODHAND_CRASH_REPORT",
+          "default": "1",
+          "help": "Keeps the log of the last two runs in logs\\, and if the game ever crashes, saves what happened and the log before it there, so it can be fixed."
+        },
+        {
+          "id": "native_textures",
+          "type": "toggle",
+          "label": "Use replacement textures",
+          "key": "Textures",
+          "default": "1",
+          "section": "NativeRenderer",
+          "help": "Draws textures that have a file in the pack folder with that file (PCSX2 packs work as they are). A file changed while the game runs shows within a few seconds.",
+          "requires": {
+            "item": "native_enabled",
+            "value": "1"
+          }
+        },
+        {
+          "id": "native_texture_folder",
+          "type": "path",
+          "label": "Texture folder",
+          "key": "TextureFolder",
+          "default": "",
+          "section": "NativeRenderer",
+          "help": "Empty = the HD pack set on the Image page, else the textures folder beside the game.",
+          "requires": {
+            "item": "native_textures",
+            "value": "1"
+          }
+        },
+        {
+          "id": "hd_precache",
+          "type": "toggle",
+          "label": "Load all HD textures at start",
+          "key": "PS2X_PCSX2_TEXTURE_PRECACHE",
+          "default": "0",
+          "help": "A slower start and fewer hitches, but uses much more memory.",
+          "requires": {
+            "item": "hd_pack",
+            "value": "1"
+          }
+        },
+        {
+          "id": "fallback_120",
+          "type": "toggle",
+          "label": "Drop to 60 when 120 can't keep up",
+          "key": "GODHAND_120_FALLBACK",
+          "default": "1",
+          "help": "At 120 FPS the game runs at half speed per update, so a PC that can't make 120 updates a second plays in slow motion. With this on, the game switches to 60 FPS at normal speed where 120 can't keep up and tries 120 again a few seconds later.",
+          "requires": {
+            "item": "fps",
+            "value": "120"
+          }
+        },
+        {
+          "id": "frame_ahead",
+          "type": "toggle",
+          "label": "Draw one frame ahead",
+          "key": "GODHAND_FRAME_AHEAD",
+          "default": "1",
+          "help": "The game builds its next frame while the last one is still being drawn, instead of waiting for it. Smoother in busy fights. Turn off if something looks wrong."
+        },
+        {
+          "id": "physics_60",
+          "type": "toggle",
+          "label": "60 FPS physics fix",
+          "key": "GODHAND_60_PHYSICS",
+          "default": "1",
+          "help": "Keeps launches, juggles and enemy speed correct at 60 FPS.",
+          "requires": {
+            "item": "fps",
+            "not": "30"
+          }
+        },
+        {
+          "id": "effects_60",
+          "live": true,
+          "type": "toggle",
+          "label": "60 FPS effects fix",
+          "key": "GODHAND_60_EFFECTS",
+          "default": "1",
+          "help": "Keeps bursts and hit effects at their proper length and without flicker."
+        },
+        {
+          "id": "progressive_60",
+          "type": "toggle",
+          "label": "60 FPS progressive display",
+          "key": "GODHAND_60_PROGRESSIVE",
+          "default": "1",
+          "help": "Shows full frames at 60 FPS, which helps keep the picture steady.",
+          "requires": {
+            "item": "fps",
+            "not": "30"
+          }
+        },
+        {
+          "id": "vu_thread",
+          "type": "toggle",
+          "label": "Run 3D on its own thread",
+          "key": "PS2X_MTVU",
+          "default": "0",
+          "help": "Much faster on most PCs."
+        },
+        {
+          "id": "catch_up",
+          "type": "slider",
+          "label": "Frame catch-up allowance",
+          "key": "PS2X_MTVU_CATCHUP_MS",
+          "default": "2",
+          "min": 2,
+          "max": 17,
+          "suffix": " ms",
+          "help": "Lets light frames make up for a heavy one. 12 worked best in testing, and 2 is the original timing.",
+          "requires": {
+            "item": "vu_thread",
+            "value": "1"
+          }
+        },
+        {
+          "id": "idle_skip",
+          "type": "toggle",
+          "label": "Rest the CPU while waiting",
+          "key": "GODHAND_IDLE_SKIP",
+          "default": "1",
+          "help": "Lets the game wait for the next frame without keeping a core busy, so the CPU stays cooler."
+        },
+        {
+          "id": "vsync_lock",
+          "type": "toggle",
+          "label": "Lock game timing to your monitor",
+          "key": "PS2X_VSYNC_LOCK",
+          "default": "1",
+          "help": "Keeps frames in step with your screen's refresh rate for smoother motion."
+        },
+        {
+          "id": "menu_saves",
+          "type": "toggle",
+          "label": "Saves tab in the in-game menu",
+          "key": "GODHAND_MENU_SAVES",
+          "default": "1",
+          "help": "Your saves and backups, and Back up now, in the F1 menu. Restoring stays on the launcher's Saves page."
+        },
+        {
+          "id": "menu_debug",
+          "type": "toggle",
+          "label": "Debug tab in the in-game menu",
+          "key": "GODHAND_MENU_DEBUG",
+          "default": "1",
+          "help": "Frame rate numbers, the FPS counter switch, a patch reload and the logs folder, in the F1 menu."
+        },
+        {
+          "id": "lua",
+          "type": "toggle",
+          "label": "Run Lua script mods",
+          "key": "GODHAND_LUA",
+          "default": "1",
+          "help": "Script mods run in a sandbox: they can read and change the game's memory, but not your files. Off: no script runs. Restart the game to apply."
+        }
+      ]
+    }
+  ]
+}

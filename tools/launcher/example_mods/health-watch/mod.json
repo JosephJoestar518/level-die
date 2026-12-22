@@ -1,0 +1,9 @@
+{
+ "name": "Health Watch",
+ "version": "1.0",
+ "author": "Level Die",
+ "description": "A sample Lua script mod: writes Gene's health to its log when it changes.",
+ "type": "script",
+ "api": 1,
+ "scripts": ["main.lua"]
+}

@@ -1,0 +1,9 @@
+{
+ "name": "D-pad Combo Sets",
+ "version": "1.0",
+ "author": "From the PCSX2 codes CODEPATCH+SWITCHCOMBO AMAZING GOD HAND 10 (author unknown)",
+ "description": "Four move sets on the d-pad: press Up, Down, Left or Right on its own and Gene's combo slots switch to that set.",
+ "type": "script",
+ "api": 1,
+ "scripts": ["main.lua"]
+}
