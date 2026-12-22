@@ -28,7 +28,7 @@ C++", Python 3.10 or newer, and the disc image (`.iso`) of your own copy.
 python -I extract_assets.py "D:\path\to\your disc.iso"
 ```
 
-It checks the image (SHA-256, see [DISC_HASHES.md](DISC_HASHES.md)), turns its code into C++ on your PC and compiles that. Expect
+It checks the image (SHA-256, see [DISC_HASHES.md](DISC_HASHES.md)), fetches the few libraries the build needs, turns its code into C++ on your PC and compiles that. Expect
 half an hour or more the first time. Then start **`Level-Die-Launcher.cmd`**, or `build\port\bin\Level Die.exe`.
 
 The program needs the disc image to play as well: it asks for it the first time and remembers where it is. The file is only read.

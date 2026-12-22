@@ -45,9 +45,9 @@ if(GODHAND_PCSX2_GS AND WIN32)
     add_subdirectory(thirdparty/pcsx2-gs EXCLUDE_FROM_ALL)
     if(TARGET godhand)
         add_dependencies(godhand pcsx2gs)
+        target_link_libraries(godhand PRIVATE pcsx2gs_api)
     endif()
     target_link_libraries(ps2_runtime PRIVATE pcsx2gs_api)
-    target_link_libraries(godhand PRIVATE pcsx2gs_api)
 endif()
 
 # GODHAND_LTO: also /GL for ps2_iop and the port sources (linked with /LTCG). ps2_runtime always gets /GL in

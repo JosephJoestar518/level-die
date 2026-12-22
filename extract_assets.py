@@ -10,6 +10,7 @@ program built from them.
 """
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
 import time
@@ -39,16 +40,18 @@ def main():
     parser.add_argument("iso", type=Path)
     parser.add_argument("--check", action="store_true", help="only check the image")
     args = parser.parse_args()
-    print("checking the disc image (a minute on a slow drive)...")
+    print("checking the disc image (a minute on a slow drive)...", flush=True)
     problem = problem_with(args.iso)
     if problem:
         print(f"This disc image cannot be used: {problem}\nIt needs the USA version, serial SLUS-21503. See DISC_HASHES.md.")
         return 1
-    print("the right disc.")
+    print("the right disc.", flush=True)
     if args.check:
         return 0
     start = time.time()
-    code = subprocess.run([sys.executable, "-I", str(ROOT / "build.py"), "all", "--iso", str(args.iso.resolve())], cwd=ROOT).returncode
+    # The libraries the build needs (raylib, SDL, Dear ImGui, Lua, ...: fixed versions from their own pages) are fetched once.
+    env = dict(os.environ, GODHAND_ALLOW_DOWNLOADS="1")
+    code = subprocess.run([sys.executable, "-I", str(ROOT / "build.py"), "all", "--iso", str(args.iso.resolve())], cwd=ROOT, env=env).returncode
     print(f"{'done' if code == 0 else 'stopped with an error'} after {(time.time() - start) / 60:.0f} min"
           + (": build/port/bin/Level Die.exe" if code == 0 else ""))
     return code
