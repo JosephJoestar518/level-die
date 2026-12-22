@@ -56,6 +56,7 @@ SLES_*
 *.ico
 # except the screenshots on the project page
 !/docs/media/*.jpg
+!/docs/media/icon.png
 # ---- Made on your own machine ----
 /generated/
 /generated_modules/

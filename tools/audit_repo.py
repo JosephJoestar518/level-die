@@ -17,7 +17,7 @@ PLAIN = re.compile(r"(^|/)(LICENSE[^/]*|COPYRIGHT|COPYING[^/]*|README|\.gitignor
 GAME = re.compile(r"\.(iso|bin|img|cue|chd|cso|gz|7z|zip|rar|rom|sfc|smc|z64|n64|v64|gba|nds|gcm|rvz|elf|irx|ims|rel|afs|sfd|adx|ahx|pss|vag|"
                   r"tm2|ps2|max|psu|state|dds|exe|dll|lib|obj|wav|mp3|ogg)$|(^|/)S[CL][UE]S_", re.I)
 PICTURE = re.compile(r"\.(png|jpe?g|bmp|webp|ico|gif)$", re.I)
-SCREENSHOT = re.compile(r"docs/media/\w+\.jpg")  # the project page's few pictures of the program running
+SCREENSHOT = re.compile(r"docs/media/(\w+\.jpg|icon\.png)")  # the icon, and the project page's few pictures of the program running
 ALLOWED = {"thirdparty/pcsx2-gs/resources/fonts/Roboto-Regular.ttf": "the Roboto font (Apache-2.0), its license beside it"}
 PRIVATE = re.compile(rb"C:[\\/]+Users[\\/]+(?!you\b|<)\w+", re.I)
 
